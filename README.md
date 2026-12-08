@@ -10,10 +10,12 @@
 ---
 
 ## 1. Overview
+<img width="771" height="257" alt="image" src="https://github.com/user-attachments/assets/23649862-dd00-4ee0-af3f-ad776f08b788" />
 
 The globalization of the semiconductor supply chain has increased the risk of hardware IP theft, unauthorized IC fabrication, and reverse engineering. Logic locking is a hardware security technique that protects a digital circuit by inserting additional key-controlled gates into its original design. The circuit operates correctly only when the correct secret key is applied.
 
 This thesis investigates logic locking from both the attacker's and the defender's perspectives. The work focuses on analyzing key-gate vulnerabilities, developing an attack algorithm to identify valid keys, and designing an improved key-gate insertion strategy to strengthen circuit protection.
+
 
 ## 2. What Is Logic Locking?
 
@@ -21,7 +23,8 @@ Logic locking protects a digital design by inserting additional key gates into t
 
 The objective is to make unauthorized recovery of the original circuit functionality difficult while keeping the implementation overhead manageable.
 
-<!-- Add your logic-locking circuit diagram here -->
+<img width="447" height="307" alt="image" src="https://github.com/user-attachments/assets/dd6c14ac-7da0-485b-92b1-ebb4f9150ba5" />
+
 
 ## 3. Research Objectives
 
@@ -57,7 +60,7 @@ The proposed attack algorithm follows these steps:
 
 The algorithm combines structural analysis, input-pattern sensitization, and brute-force search to investigate key recovery.
 
-<!-- Add your attack algorithm flowchart or pseudocode here -->
+<img width="977" height="607" alt="image" src="https://github.com/user-attachments/assets/0c8d9da9-6eda-4c32-8aea-a681abc9b653" />
 
 ## 5. Defensive Approach: Strong Logic Locking
 
@@ -88,7 +91,8 @@ The proposed algorithm works as follows:
 
 This strategy aims to increase the number of non-mutable key-gates while improving the security of the locked circuit.
 
-<!-- Add your defensive algorithm flowchart or pseudocode here -->
+<img width="1125" height="637" alt="image" src="https://github.com/user-attachments/assets/f97e8499-e9f7-49dd-a4b5-e26c80372708" />
+
 
 ## 6. Experimental Results
 
@@ -110,7 +114,8 @@ The proposed techniques were evaluated using ISCAS-85 benchmark circuits. Four l
 
 The results demonstrate the benefit of judicious initial key-gate selection and pairwise-secure insertion.
 
-<!-- Add your key-gate comparison results figure here -->
+<img width="547" height="372" alt="image" src="https://github.com/user-attachments/assets/1e879293-597b-4ae8-8bad-8b7ecbc805ab" />
+
 
 ## 7. Area, Power, and Delay Analysis
 
@@ -124,7 +129,8 @@ The reported comparisons showed:
 
 These results highlight the trade-off between stronger key-gate protection and physical implementation cost.
 
-<!-- Add your area, power, and delay comparison figures here -->
+<img width="1262" height="672" alt="image" src="https://github.com/user-attachments/assets/479e578f-3b9f-4b2f-be94-f6e979ef66a3" />
+
 
 ## 8. Conclusion
 
