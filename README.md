@@ -153,7 +153,7 @@ Potential directions identified in the thesis include:
 
 The complete undergraduate thesis presentation is available below:
 
-[**View Thesis Presentation (PDF)**](Thesis_Presentation_Logic_Locking.pdf)
+[**View Thesis Presentation (PDF)**](./Thesis_Presentation_Logic_Locking.pdf)
 
 ---
 
