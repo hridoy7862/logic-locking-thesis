@@ -1,65 +1,156 @@
-Enhancing Hardware Security With Advancements in Logic Locking Techniques
-Undergraduate thesis | Department of Electrical and Electronic Engineering  
-Rajshahi University of Engineering & Technology (RUET), Bangladesh  
-Author: Md Reajul Karim Hridoy  
-Supervisor: Dr. S. M. Abdur Razzak
-Overview
-Logic locking protects a hardware design by inserting additional key-controlled gates into the original circuit. The circuit is intended to operate as designed only when the correct secret key is applied. This can help protect hardware intellectual property in an outsourced or untrusted integrated-circuit (IC) supply chain.
-The thesis studies logic locking from two perspectives:
-Attack: how an adversary with access to a locked netlist and a functional IC may identify key values and recover the original functionality.
-Defense: how key-gate placement can be selected to increase the number of non-mutable key-gates and strengthen the locked design.
-What is logic locking?
-The example below shows a circuit locked with two key-gates, `K1` and `K2`. The functional inputs are `I1–I6`; `K1` and `K2` are additional key inputs connected to the inserted key-gates.
-![Example of a logic-locked circuit with two key-gates](assets/logic-locking-circuit.png)
-Logic locking changes a circuit's behavior when an incorrect key is applied. The intended key restores the original circuit functionality.
-1. Attack algorithm
-The attack algorithm takes a locked netlist, access to a functional IC, and the key inputs. Its objective is to identify a valid key and update the netlist toward the original functionality.
-The algorithm handles different key-gate structures in stages:
-Runs of key-gates: identify consecutive key-gates and replace a run with an equivalent XOR-gate representation to reduce the key-search problem.
-Isolated key-gates: compute and apply a sensitization pattern that propagates the effect of an individual key-bit to an observable output.
-Convergent key-gates: for concurrently or sequentially mutable keys, search for a golden pattern that mutes one key's effect while sensitizing another. If no suitable golden pattern is available, use brute-force search for that group.
-Non-mutable key-gates: use brute-force search for the remaining non-mutable key-gates.
-Candidate validation: generate input patterns, simulate each candidate key on the updated netlist, apply the same patterns to the functional IC, and compare the simulated and observed outputs. A matching candidate is treated as a valid key.
-The presentation's attack pseudocode is shown below.
-![Attack algorithm for logic locking](assets/attack-algorithm.png)
-2. Defensive algorithm: judicious key-gate insertion
-The defense algorithm aims to insert key-gates at locations that are pairwise secure with previously selected key-gates. The presentation identifies a limitation in the earlier strong logic-locking approach: the first key-gate was selected randomly, and the search could have high computational cost.
-The proposed judicious initialization addresses the first-key selection by ranking candidate gates according to the number of other gates they converge with. The algorithm then:
-Builds a ranked list of candidate gate locations using their convergence counts.
-Selects a high-ranked candidate for initialization.
-Evaluates candidate locations for pairwise security with the already selected key-gates, using the stated theorem and ATPG checks.
-Inserts a key-gate when the required pairwise-security condition is met and updates the current clique and key-gate set.
-If no suitable candidate remains, initializes another group using the highest-ranked unprocessed candidate.
-The objective is to construct a larger set (clique) of pairwise-secure key-gates, increasing the number of non-mutable key-gates.
-![Judicious key-gate insertion algorithm](assets/judicious-key-gate-insertion.png)
-Experimental results
-The presentation evaluates the methods using ISCAS-85 benchmark circuits and compares four approaches:
-RI — Random Insertion
-FI — Fault Impact-based Insertion
-SLRI — Strong Logic Locking with Random Initialization
-SLJI — Strong Logic Locking with Judicious Initialization
-Key-gate security results
-The reported largest clique sizes were:
-Technique	Largest clique size
-RI	38
-FI	50
-SLRI	70
-SLJI	128
-The presentation reports that SLJI produced 15× more non-mutable key-gates than the random-initialization approach. It also reports that SLJI achieved the largest clique (128), compared with 70 for SLRI.
-![Key-gate type distribution and largest clique-size comparison](assets/key-gate-results.png)
-Area, power, and delay overhead
-The presentation also compares implementation overhead qualitatively:
-Technique	Area overhead	Power overhead	Delay overhead
-RI	High	Highest	Low
-FI	Medium	Medium	Medium
-SLRI	Low	Medium	High
-SLJI	Low	High	Highest
-These are the qualitative categories shown in the thesis presentation; the benchmark plots are included below for context. The results illustrate the trade-off between stronger key-gate security and implementation cost. The presentation also describes SLJI+TI as retaining the same secure gates while improving runtime.
-![Area, power, and delay overhead comparisons](assets/ppa-overhead.png)
-Conclusion
-The thesis proposes a logic-locking approach based on pairwise-secure key-gate insertion and a judicious initialization strategy. In the reported ISCAS-85 experiments, this approach increased the size of the largest clique and the number of non-mutable key-gates. The evaluation also considered area, power, delay, and attack execution time, highlighting that security improvements must be assessed alongside implementation overhead.
-Thesis presentation
-The full 24-slide presentation is available here:
-View the thesis presentation (PDF)
+
+# Enhancing Hardware Security With Advancements in Logic Locking Techniques
+
+**Undergraduate Thesis | Electrical and Electronic Engineering**  
+**Rajshahi University of Engineering & Technology (RUET), Bangladesh**
+
+**Author:** Md Reajul Karim Hridoy  
+**Supervisor:** Dr. S. M. Abdur Razzak
+
 ---
-This repository presents the work described in the undergraduate thesis presentation. The figures and reported results are reproduced from that presentation.
+
+## 1. Overview
+
+The globalization of the semiconductor supply chain has increased the risk of hardware IP theft, unauthorized IC fabrication, and reverse engineering. Logic locking is a hardware security technique that protects a digital circuit by inserting additional key-controlled gates into its original design. The circuit operates correctly only when the correct secret key is applied.
+
+This thesis investigates logic locking from both the attacker's and the defender's perspectives. The work focuses on analyzing key-gate vulnerabilities, developing an attack algorithm to identify valid keys, and designing an improved key-gate insertion strategy to strengthen circuit protection.
+
+## 2. What Is Logic Locking?
+
+Logic locking protects a digital design by inserting additional key gates into the original circuit. These gates are controlled by secret key inputs. When the correct key is applied, the circuit produces its intended functionality. An incorrect key changes the circuit's behavior.
+
+The objective is to make unauthorized recovery of the original circuit functionality difficult while keeping the implementation overhead manageable.
+
+<!-- Add your logic-locking circuit diagram here -->
+
+## 3. Research Objectives
+
+- Investigate the effectiveness and vulnerabilities of logic locking techniques.
+- Analyze the impact of key-gate insertion strategies on hardware security.
+- Develop an algorithm for analyzing attacks against locked circuits.
+- Propose an improved key-gate insertion algorithm.
+- Evaluate the trade-offs between security and implementation overhead.
+
+## 4. Attack on Logic Locking
+
+The attack methodology investigates how an attacker with access to a locked netlist and a functional IC can identify valid key values.
+
+### Key-Gate Classification
+
+The analysis considers four important key-gate structures:
+
+- **Runs of key-gates:** Multiple key-gates connected in a sequence. They may be replaced by a single equivalent key-gate to reduce the search space.
+- **Isolated key-gates:** Key-gates that can be individually sensitized to an output using suitable input patterns.
+- **Dominating key-gates:** Key-gates that lie on every path between another key-gate and the circuit outputs.
+- **Convergent key-gates:** Key-gates whose effects interact, including concurrently mutable, sequentially mutable, and non-mutable key-gates.
+
+### Algorithm 1: Attack on Logic Locking
+
+The proposed attack algorithm follows these steps:
+
+1. Identify runs of key-gates and replace them with equivalent XOR gates.
+2. Analyze the remaining isolated key-gates using sensitization patterns.
+3. Identify golden patterns that can determine concurrently mutable key-bits.
+4. Use brute-force search for key-gates that cannot be individually resolved through sensitization.
+5. Compare simulated outputs with the outputs of the functional IC to identify valid key combinations.
+6. Update the locked netlist as key values are determined.
+
+The algorithm combines structural analysis, input-pattern sensitization, and brute-force search to investigate key recovery.
+
+<!-- Add your attack algorithm flowchart or pseudocode here -->
+
+## 5. Defensive Approach: Strong Logic Locking
+
+The defensive approach focuses on inserting key-gates at locations that improve resistance to attacks.
+
+A key-gate interference graph is constructed to analyze the relationships between key-gates. In this graph:
+
+- Nodes represent key-gates.
+- Edges represent relationships between key-gates.
+- Solid edges represent non-mutable relationships.
+- Dotted edges represent mutable relationships.
+
+The objective is to identify insertion locations that produce pairwise-secure key-gates and increase the number of non-mutable key-gates.
+
+### Algorithm 2: Judicious Key-Gate Insertion
+
+The original strong logic locking approach used random initialization for the first key-gate. This research addressed that limitation through a judicious selection strategy.
+
+The proposed algorithm works as follows:
+
+1. Analyze the circuit and calculate the number of gates each candidate gate converges with.
+2. Rank candidate locations based on their convergence count.
+3. Select a high-ranking location for the initial key-gate.
+4. Construct and update the key-gate interference graph.
+5. Identify candidate locations that satisfy pairwise security conditions.
+6. Insert new key-gates while maintaining non-mutable relationships with previously inserted key-gates.
+7. Update the key-gate structure until the required key size is reached or no suitable candidate remains.
+
+This strategy aims to increase the number of non-mutable key-gates while improving the security of the locked circuit.
+
+<!-- Add your defensive algorithm flowchart or pseudocode here -->
+
+## 6. Experimental Results
+
+The proposed techniques were evaluated using ISCAS-85 benchmark circuits. Four logic locking approaches were compared:
+
+| Technique | Description | Largest Clique Size |
+|---|---|---:|
+| RI | Random Insertion | 38 |
+| FI | Fault Impact-based Insertion | 50 |
+| SLRI | Strong Logic Locking with Random Initialization | 70 |
+| SLJI | Strong Logic Locking with Judicious Initialization | 128 |
+
+### Key Findings
+
+- **RI:** Produced fewer non-mutable key-gates and comparatively weaker security.
+- **FI:** Approximately 80% of inserted key-gates were runs or isolated key-gates.
+- **SLRI:** Achieved a largest clique size of 70 using random initialization.
+- **SLJI:** Achieved a largest clique size of 128 and produced 15 times more non-mutable key-gates than random initialization.
+
+The results demonstrate the benefit of judicious initial key-gate selection and pairwise-secure insertion.
+
+<!-- Add your key-gate comparison results figure here -->
+
+## 7. Area, Power, and Delay Analysis
+
+The implementation overhead of different logic locking techniques was also evaluated.
+
+The reported comparisons showed:
+
+- **Area:** RI had high overhead, while SLRI and SLJI had low overhead.
+- **Power:** RI had the highest overhead; FI and SLRI had medium overhead, while SLJI had high overhead.
+- **Delay:** RI had low overhead, FI had medium overhead, SLRI had high overhead, and SLJI had the highest overhead.
+
+These results highlight the trade-off between stronger key-gate protection and physical implementation cost.
+
+<!-- Add your area, power, and delay comparison figures here -->
+
+## 8. Conclusion
+
+This thesis investigated logic locking from both attack and defense perspectives. An attack algorithm was developed to analyze key-gate structures and recover valid key values using sensitization patterns, golden patterns, and brute-force search.
+
+On the defensive side, a judicious key-gate insertion strategy was proposed to improve the number of non-mutable key-gates. Experimental results on ISCAS-85 benchmark circuits demonstrated a larger clique size and a reported 15-fold improvement in non-mutable key-gate insertion compared with random initialization.
+
+The work highlights the importance of considering both structural security and implementation overhead when designing logic locking techniques.
+
+## 9. Future Research Directions
+
+Potential directions identified in the thesis include:
+
+- Reducing area, power, and delay overhead.
+- Extending the approach to sequential logic locking.
+- Exploring machine learning techniques for logic locking.
+- Investigating formal security proofs.
+
+## 10. Thesis Presentation
+
+The complete undergraduate thesis presentation is available below:
+
+[**View Thesis Presentation (PDF)**](Thesis_Presentation_Logic_Locking.pdf)
+
+---
+
+## Research Areas
+
+Hardware Security | Logic Locking | Hardware IP Protection | Digital Circuit Design | IC Security
